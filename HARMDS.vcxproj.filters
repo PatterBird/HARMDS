@@ -2,6 +2,15 @@
 <Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
     <ClInclude Include="resource.h" />
+    <ClInclude Include="src\defenseEvasion\evasion.h">
+      <Filter>src\defenseEvasion</Filter>
+    </ClInclude>
+    <ClInclude Include="src\exfiltration\exfil.h">
+      <Filter>src\exfiltration</Filter>
+    </ClInclude>
+    <ClInclude Include="src\persistence\persist.h">
+      <Filter>src\persistence</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <None Include="README.md" />
@@ -21,6 +30,12 @@
     </Filter>
     <Filter Include="src\etw">
       <UniqueIdentifier>{f31f2a41-61d4-443e-b981-d3882ea14742}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\defenseEvasion">
+      <UniqueIdentifier>{08887740-b812-4af1-9637-7b26e3e72738}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\exfiltration">
+      <UniqueIdentifier>{dd7845a6-da91-4cc4-a780-8caf5ae5292f}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
