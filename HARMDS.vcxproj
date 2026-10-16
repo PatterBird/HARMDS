@@ -123,6 +123,9 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClInclude Include="src\defenseEvasion\evasion.h" />
+    <ClInclude Include="src\exfiltration\exfil.h" />
+    <ClInclude Include="src\persistence\persist.h" />
     <ClInclude Include="resource.h" />
   </ItemGroup>
   <ItemGroup>
