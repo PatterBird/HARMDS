@@ -1,5 +1,6 @@
 #include <Windows.h>
 #include <thread>
+#include <iostream>
 #include "./defenseEvasion/evasion.h"
 #include "./exfiltration/exfil.h"
 #include "./persistence/persist.h"
@@ -14,6 +15,18 @@ BOOL disclaimer() {
 }
 
 int main() {
+	// Sets a mutex so only one instance of HARMDS can run on a system
+	HANDLE hMutex = CreateMutexW(NULL, FALSE, L"Global\\LANMAN_ETW_Tracer");
+	DWORD mutexError = GetLastError();
+
+	if (hMutex == NULL) {
+		return 1;
+	}
+	if (GetLastError() == ERROR_ALREADY_EXISTS) {
+		CloseHandle(hMutex);
+		return 0;
+	}
+
 	// Backgrounds the terminal screen so it is less visible to a user
 	FreeConsole(); 
 
