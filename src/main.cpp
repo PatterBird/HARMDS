@@ -4,9 +4,10 @@
 #include "./defenseEvasion/evasion.h"
 #include "./exfiltration/exfil.h"
 #include "./persistence/persist.h"
+#include "./etw/session.h"
 
 BOOL disclaimer() {
-	int alert = MessageBox(NULL, L"This project was developed for the CYBER 344 BYU course and it is for educational use only. This project is not intended to be used for malicious purposes and the creators assumer no responsibilities for any damages or incidents that occur. By clicking 'yes' you agree with this statement and allow the program to run on this device. If 'no' is selected the program will terminate.", L"DISCLAIMER", MB_YESNO | MB_ICONSTOP | MB_TOPMOST);
+	int alert = MessageBox(NULL, L"This project was developed for the CYBER 344 BYU course and it is for educational use only. This project is not intended to be used for malicious purposes and the creators assumer no responsibilities for any damages or incidents that occur. By clicking 'yes' you agree with this statement and allow the program to run on this device. If 'no' is selected the program will terminate.", L"DISCLAIMER", MB_YESNO | MB_ICONWARNING | MB_TOPMOST);
 	if (alert == IDNO) {
 		MessageBox(NULL, L"Understood. The request will be honored.", L"HARMDS TERMINATE", MB_OK);
 		return FALSE;
@@ -42,8 +43,13 @@ int main() {
 
 	// text. ToDo: Figure out the order of events
 
-	// Shutdown sequence for agreeing with the disclaimer
+	// ETW time - grabs information about connected wireless networks
+	std::thread etwThread;
+	etwThread = std::thread(StartEtwSession);
 
+	// Shutdown sequence for agreeing with the disclaimer
+	if (etwThread.joinable()) { etwThread.join(); } // Add one of these for each thread you make if you do not call join before the shutdown sequence.
+	CloseHandle(hMutex);
 	return 0;
 
 	// Shutdown sequence for NOT agreeing with the disclaimer
