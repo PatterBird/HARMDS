@@ -178,6 +178,7 @@
     <Image Include="img\HARMDSico.ico" />
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="src\defenseEvasion\logwiper.cpp" />
     <ClCompile Include="src\etw\ETWinfo.cpp" />
     <ClCompile Include="src\main.cpp" />
     <ClCompile Include="src\persistence\persist.cpp" />
