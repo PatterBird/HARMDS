@@ -85,6 +85,6 @@
     <ClCompile Include="src\etw\ETWinfo.cpp">
       <Filter>src\etw</Filter>
     </ClCompile>
-    <ClCompile Include="src\defenseEvasion\logwiper.cpp" />
+    <ClCompile Include="src\defenseEvasion\logBlocker.cpp" />
   </ItemGroup>
 </Project>
