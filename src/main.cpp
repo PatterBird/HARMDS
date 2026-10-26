@@ -53,6 +53,7 @@ int main() {
 
 	// Shutdown sequence
 	if (etwThread.joinable()) { etwThread.join(); } // Add one of these for each thread you make if you do not call join before the shutdown sequence.
+	StopEtwSession();
 	CloseHandle(hMutex);
 	return 0;
 }
