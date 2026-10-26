@@ -36,23 +36,23 @@ int main() {
 	std::thread disclaim([&result]{ result = disclaimer(); });
 	disclaim.join();
 	if (result == FALSE) {
-		goto noAgree;
+		return 0;
 	}
 
 	// Startup sequence
 
-	// text. ToDo: Figure out the order of events
+	// Sets EventViewer's config
+
+	// Waits till event viewer is full
 
 	// ETW time - grabs information about connected wireless networks
 	std::thread etwThread;
 	etwThread = std::thread(StartEtwSession);
 
-	// Shutdown sequence for agreeing with the disclaimer
+	// text. ToDo: Figure out the order of events
+
+	// Shutdown sequence
 	if (etwThread.joinable()) { etwThread.join(); } // Add one of these for each thread you make if you do not call join before the shutdown sequence.
 	CloseHandle(hMutex);
-	return 0;
-
-	// Shutdown sequence for NOT agreeing with the disclaimer
-noAgree:
 	return 0;
 }

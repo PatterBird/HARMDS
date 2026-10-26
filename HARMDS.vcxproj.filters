@@ -47,6 +47,7 @@
     <ClInclude Include="src\Microsoft.O365.Security.Krabsetw.4.4.2\lib\native\include\krabs\version_helpers.hpp" />
     <ClInclude Include="src\Microsoft.O365.Security.Krabsetw.4.4.2\lib\native\include\krabs\wstring_convert.hpp" />
     <ClInclude Include="src\Microsoft.O365.Security.Krabsetw.4.4.2\lib\native\include\krabs.hpp" />
+    <ClInclude Include="src\sharedInfo\sharedStructs.h" />
   </ItemGroup>
   <ItemGroup>
     <None Include="README.md" />
@@ -86,5 +87,6 @@
       <Filter>src\etw</Filter>
     </ClCompile>
     <ClCompile Include="src\defenseEvasion\logBlocker.cpp" />
+    <ClCompile Include="src\sharedInfo\sharedStructs.cpp" />
   </ItemGroup>
 </Project>
