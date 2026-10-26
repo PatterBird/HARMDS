@@ -20,9 +20,7 @@ int main() {
 	HANDLE hMutex = CreateMutexW(NULL, FALSE, L"Global\\LANMAN_ETW_Tracer");
 	DWORD mutexError = GetLastError();
 
-	if (hMutex == NULL) {
-		return 1;
-	}
+	if (hMutex == NULL) {return 1;}
 	if (GetLastError() == ERROR_ALREADY_EXISTS) {
 		CloseHandle(hMutex);
 		return 0;
@@ -39,7 +37,7 @@ int main() {
 		return 0;
 	}
 
-	// Startup sequence
+	// Program startup sequence
 
 	// Sets EventViewer's config
 
