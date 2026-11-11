@@ -32,8 +32,9 @@ Event Tracing for Windows (ETW) is a built in robust event monitoring tool. Appl
 
 ![Layout](./img/Flowlayout.png)
 
-ETW is also flickered to....
+ETW is also flickered to prevent other programs from logging certain HARMDS actions by modifying the ntdll.dll!EtwEventWrite function, which is used by the OS to write out ETW telemetry. This is a part of the program's defense evasion techniques.
 
+![Layout](./img/etwSilenced.png)
 
 ### Understanding WinAPI's Role
 
