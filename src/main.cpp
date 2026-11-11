@@ -44,8 +44,14 @@ int main() {
 
 	// Program startup sequence
 
-	// Sets EventViewer's config
+	// Sets EventViewer's config - Ch
+	OutputDebugStringW(
+		L"[HARMDS LAB] Event-Log configuration are disabled\n"
+	);
 
+	OutputDebugStringW(
+		L"[HARMDS LAB] Simulated event-Log readiness condition reached\n"
+	);
 	// Waits till event viewer is full
 
 	// ETW time - grabs information about connected wireless networks
