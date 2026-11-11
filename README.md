@@ -48,7 +48,7 @@ Windows APIs provide greater access to the OS as a programmer. For this project'
 
 ![WinBox API in use](./img/disclaimer.png)
 
-Of course, APIs are not limited to creating message boxes. Taking a peek at the source code it, is easy to see that these APIs can be used to carry out more nefarious actions such as hiding the application from the user's screen.
+Of course, APIs are not limited to creating message boxes. Taking a peek at the source code, it is easy to see that these APIs can be used to carry out more nefarious actions such as hiding the application from the user's screen.
 
 ![FreeConsole in WinDbg](./img/kernelFreeConsole.png)
 
@@ -68,7 +68,8 @@ Many of these features are mapped to the [MITRE ATT&CK framework](https://attack
 
 | Name | Description | MITRE ATT&CK Technique  |
 |---|---|---|
-||||
+|Boot or Logon Autostart Execution: Registry Run Keys / Startup Folder| The program will add a Registry run key under multiple hives|T1547.001|
+|Create Account: Local Account| Adding a second account that will continue the program or have acess to start or restart a persistence mechanism | T1136.001 |
 ||||
 
 
