@@ -4,17 +4,15 @@
 
 HARMDS is a post exploitation proof of concept keylogger tool designed to target x64 Windows systems. It utilizes WinAPIS and ETW to interact with the system and siphon information "legitimently".
 
-<br style="clear: both;">
-
 ## What this Project Does
 
 HARMDS uses built in Windows tools and APIs to interact with the Windows OS. This was done to utilize built in tools (i.e ETW) as well as efficently and directly interact with the OS to fufill the program's goals.
 
-***Note:*** *For thoes who would like to "see" HARMDS operate, kernel debug messages are added to the project so you can trace what the project is doing at a given moment. Tools such as WinDbg may be used to view the messages.*
+***Note:*** *For thoes who would like to "see" HARMDS operate, kernel debug messages are added to the project so you can trace what the project is doing at a given moment. Tools such as WinDbg or DebugView (example seen below) may be used to view the messages real time.*
 
-(example kernel message screenshot)
+![Layout](./img/debugmsg.png)
 
-### Understanding the Project Layout
+### Project Code Layout
 
 The general program structure is as follows. 
 
@@ -34,6 +32,9 @@ Event Tracing for Windows (ETW) is a built in robust event monitoring tool. Appl
 
 ![Layout](./img/Flowlayout.png)
 
+ETW is also flickered to prevent other programs from logging certain HARMDS actions by modifying the ntdll.dll!EtwEventWrite function, which is used by the OS to write out ETW telemetry. This is a part of the program's defense evasion techniques.
+
+![Layout](./img/etwSilenced.png)
 
 ### Understanding WinAPI's Role
 
