@@ -31,4 +31,4 @@ int main() {
     DisableETW();  
     cout << "type any character";  
     getchar();  
-} // fyi this doesn't actually change the file for real it just modifies it in memory so that things that come after won't show up in etw
+} // fyi this doesn't actually change the file for real it just modifies it in memory so that things that come after won't show up in etw.... might need to figure out some other way to do things bc other stuff relies on etw 
