@@ -68,7 +68,8 @@ Many of these features are mapped to the [MITRE ATT&CK framework](https://attack
 
 | Name | Description | MITRE ATT&CK Technique  |
 |---|---|---|
-||||
+|Boot or Logon Autostart Execution: Registry Run Keys / Startup Folder| The program will add a Registry run key under multiple hives|T1547.001|
+|Create Account: Local Account| Adding a second account that will continue the program or have acess to start or restart a persistence mechanism | T1136.001 |
 ||||
 
 
