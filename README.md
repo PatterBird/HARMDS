@@ -4,19 +4,6 @@
 
 HARMDS is a post exploitation proof of concept keylogger tool designed to target x64 Windows systems. It utilizes WinAPIS and ETW to interact with the system and siphon information "legitimently".
 
-**-- Supported & Tested Windows Versions --**
-
-| Windows OS | Supported | Known Issues |
-|---|---|---|
-| Windows Server 2016 | Y/N/? | ? |
-| Windows Server 2019 | Y/N/? | ? |
-| Windows Server 2022 | Y/N/? | ? |
-| Windows Server 2025 | Y/N/? | ? |
-| Windows 10 Pro | Y/N/? | ? |
-| Windows 11 Pro | Y/N/? | ? |
-| Windows 10 Home | Y/N/? | ? |
-| Windows 11 Home | Y/N/? | ? |
-
 <br style="clear: both;">
 
 ## What this Project Does
@@ -57,11 +44,15 @@ Windows usermode applications cannot directly call systemcalls, instead WInAPIs 
 ![API flow](./img/apiFlow.png)
 
 
-Windows APIs provide greater access to the OS as a programmer. For this project's purposes this means that HARMDS can access specific Windows features with an API call, such as generating the disclaimer message box as shown below.
+Windows APIs provide greater access to the OS as a programmer. For this project's purposes this means that HARMDS can access specific Windows functions with an API call, such as generating the disclaimer message box as shown below.
 
 ![WinBox API in use](./img/disclaimer.png)
 
-Of course, APIs are not limited to creating message boxes. Taking a peek at the source code it is easy to see that these APIs can be used to carry out more nefarious actions such as XXXX.
+Of course, APIs are not limited to creating message boxes. Taking a peek at the source code it, is easy to see that these APIs can be used to carry out more nefarious actions such as hiding the application from the user's screen.
+
+![FreeConsole in WinDbg](./img/kernelFreeConsole.png)
+
+Practially everything that happens in a Windows environment uses these APIs. APIs provide a stable & well documented way to talk to the OS, which is why they are used.
 
 ### Feature Breakdown
 
