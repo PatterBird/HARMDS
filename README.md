@@ -48,7 +48,7 @@ Windows APIs provide greater access to the OS as a programmer. For this project'
 
 ![WinBox API in use](./img/disclaimer.png)
 
-Of course, APIs are not limited to creating message boxes. Taking a peek at the source code it, is easy to see that these APIs can be used to carry out more nefarious actions such as hiding the application from the user's screen.
+Of course, APIs are not limited to creating message boxes. Taking a peek at the source code, it is easy to see that these APIs can be used to carry out more nefarious actions such as hiding the application from the user's screen.
 
 ![FreeConsole in WinDbg](./img/kernelFreeConsole.png)
 
