@@ -1,16 +1,14 @@
 ﻿# HARMDS
 
-***Note:*** *This project was developed for the CYBER 344 BYU course and it is for educational use only. The developers assume no responsibility or liability for any and all damages resulting from, or in connection to, the information contained in this README or source code.*
+HARMDS is a post exploitation keylogger designed to target x64 Windows systems. It primarily utilizes WinAPIs and ETW to interact with the system in ways similar to less educationally inclined malware.
 
-HARMDS is a post exploitation proof of concept keylogger tool designed to target x64 Windows systems. It utilizes WinAPIS and ETW to interact with the system and siphon information "legitimently".
+***Note 1:*** *This project was developed for BYU's CYBER 344 course, and it is for educational use only. The developers assume no responsibility or liability for any and all damages resulting from, or in connection to, the information contained in this README or source code. Its use is strictly for educational purposes only.*
 
-## What this Project Does
-
-HARMDS uses built in Windows tools and APIs to interact with the Windows OS. This was done to utilize built in tools (i.e ETW) as well as efficently and directly interact with the OS to fufill the program's goals.
-
-***Note:*** *For thoes who would like to "see" HARMDS operate, kernel debug messages are added to the project so you can trace what the project is doing at a given moment. Tools such as WinDbg or DebugView (example seen below) may be used to view the messages real time.*
+***Note 2:*** *For those who would like to "see" HARMDS operate, kernel debug messages are added to the project so you can trace what the project is doing at a given moment. Tools such as WinDbg or DebugView (example seen below) may be used to view the messages real time.*
 
 ![Layout](./img/debugmsg.png)
+
+<sub><i>Figure 1. DebugView from Sysinternals showing the debug messages from HARMDS (PID: 11716) realtime.</i></sub>
 
 ### Project Code Layout
 
@@ -32,9 +30,13 @@ Event Tracing for Windows (ETW) is a built in robust event monitoring tool. Appl
 
 ![Layout](./img/Flowlayout.png)
 
+<sub><i>Figure 2. High level overview of how HARMDS gets information from ETW.</i></sub>
+
 ETW is also flickered to prevent other programs from logging certain HARMDS actions by modifying the ntdll.dll!EtwEventWrite function, which is used by the OS to write out ETW telemetry. This is a part of the program's defense evasion techniques.
 
 ![Layout](./img/etwSilenced.png)
+
+<sub><i>Figure 3. High level overview of how HARMDS tampers ETW logging.</i></sub>
 
 ### Understanding WinAPI's Role
 
@@ -44,14 +46,19 @@ Windows usermode applications cannot directly call systemcalls, instead WInAPIs 
 
 ![API flow](./img/apiFlow.png)
 
+<sub><i>Figure 4. Diagram Showing how APIs operate from usermode to kernel mode.</i></sub>
 
 Windows APIs provide greater access to the OS as a programmer. For this project's purposes this means that HARMDS can access specific Windows functions with an API call, such as generating the disclaimer message box as shown below.
 
 ![WinBox API in use](./img/disclaimer.png)
 
+<sub><i>Figure 5. Winbox API used to show the introductory disclaimer message.</i></sub>
+
 Of course, APIs are not limited to creating message boxes. Taking a peek at the source code, it is easy to see that these APIs can be used to carry out more nefarious actions such as hiding the application from the user's screen.
 
 ![FreeConsole in WinDbg](./img/kernelFreeConsole.png)
+
+<sub><i>Figure 6. WinDbg being used to see the FreeConsole() call.</i></sub>
 
 Practially everything that happens in a Windows environment uses these APIs. APIs provide a stable & well documented way to talk to the OS, which is why they are used.
 
@@ -69,16 +76,15 @@ Many of these features are mapped to the [MITRE ATT&CK framework](https://attack
 
 | Name | Description | MITRE ATT&CK Technique  |
 |---|---|---|
-|Boot or Logon Autostart Execution: Registry Run Keys / Startup Folder| The program will add a Registry run key under multiple hives|T1547.001|
+|Boot or Logon Autostart Execution: Registry Run Keys / Startup Folder| The program will add a Registry run key under multiple hives| T1547.001 |
 |Create Account: Local Account| Adding a second account that will continue the program or have acess to start or restart a persistence mechanism | T1136.001 |
 ||||
-
 
 #### Defense Evasion & Stealth
 
 Defense evasion and steath is critical in keeping users or defensive controls from finding HARMDS and terminating it. By hiding the program and spoofing its metadata HARMDS is more likely to maintain persistence.
 
-**Basic evasion**
+**Evasion**
 
 | Name | Description | MITRE ATT&CK Technique  |
 |---|---|---|
@@ -90,16 +96,7 @@ Defense evasion and steath is critical in keeping users or defensive controls fr
 
 ![Spoofed program metadata](./img/metadataPage.png)
 
-*Screenshot of partially spoofed metadata.*
-
-**Advanced evasion**
-
-| Name | Description | MITRE ATT&CK Technique  |
-|---|---|---|
-||||
-||||
-
-// spoof metadata info??
+<sub><i>Figure 7. Screenshot of partially spoofed metadata shown in the "Properties" tab of the executable.</i></sub>
 
 #### Exfiltration
 
