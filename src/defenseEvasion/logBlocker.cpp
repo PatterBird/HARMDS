@@ -6,31 +6,40 @@
 #include <iostream>
 #include <string>
 
-#pragma comment(lib, "Advapi32.lib")
- int main(
-  const char* logName= "Application";
-  //backup file into a folder
-  const char* backupPath = "C:\\EventLogBackups\\Application-before-clear.evt"
-  
+#pragma comment(lib, "Advapi32.lib") //for windows function
 
-  std::cout
-    << logName << "\n" << backupPath << "\n"
-    << "Removes the curr records from sleected log \n"
-    <<"Type 'CLEAR' to continue"
+int main() {
+    const char* logName = "Application";
+    const char* backupPath =
+        "C:\\EventLogBackups\\Application-before-clear.evt";
+
+    std::cout
+        << "Log: " << logName << "\n"
+        << "Backup: " << backupPath << "\n"
+        << "This will remove the curr records from the selected log.\n"
+        << "Type CLEAR to continue: ";
+
+    std::string confirmation; //stores response here
+    std::getline(std::cin, confirmation);
+
+    //if cleared NOT successfully
+    if (confirmation != "CLEAR") {
+        std::cout << "Cancelled. No changes made.\n";
+        return 0;
+    }
+
+    std::cout << "Confirmation received. No log operation implemented yet.\n";
+
+    // TODO: Open the selected log.
+    // TODO: Perform the operation with the backup path.
+    // TODO: Report success or failure and release the handle.
+
+    return 0;
+}
 
 
-  /*
-  Application
-  C:\EventLogBackups\Application-before-clear.evt
-  Removes the curr records from sleected log
-  Type CLEAR to continue
-  */
 
-  
-  
-)
-
-
+//instructions from team lead
 /* \\BOOL ClearEventLogA(
   [in] HANDLE hEventLog,
   [in] LPCSTR lpBackupFileName
