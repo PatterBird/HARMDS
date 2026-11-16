@@ -2,7 +2,7 @@
 
 HARMDS is a post exploitation keylogger designed to target x64 Windows systems. It primarily utilizes WinAPIs and ETW to interact with the system in ways similar to less educationally inclined malware. The goal of this project is twofold: 
 1. Learn to build custom Windows specific malware that interacts with various components of the OS.
-2. Map the actions and features the malware uses so others can use HARMDS to identify TTPs and possible IOCs left behind. *(i.e. it may be used as reverse engineering or threat detection practice in an isolated environment)*
+2. Map the actions and features HARMDS uses so others can use the program to identify TTPs and possible IOCs left behind by malware. *(i.e. it may be used as reverse engineering or threat detection practice in an isolated environment)*
 
 ***Note 1:*** *This project was developed for BYU's CYBER 344 course, and it is for educational use only. The developers assume no responsibility or liability for any and all damages resulting from, or in connection to, the information contained in this README or source code. Its use is strictly for educational purposes only.*
 
