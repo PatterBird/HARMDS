@@ -15,7 +15,28 @@ HARMDS is a post exploitation keylogger designed to target x64 Windows systems. 
 The general program structure is as follows. 
 
 ```
-tree of project structure
+src/
+├── Microsoft.O365.Security.Krabsetw.4.4.2
+│   ├── Microsoft.O365.Security.Krabsetw.4.4.2.nupkg
+│   ├── Readme.md
+│   ├── build
+│   └── lib
+├── defenseEvasion
+│   ├── disableEtw.cpp
+│   ├── evasion.h
+│   └── logBlocker.cpp
+├── etw
+│   ├── ETWinfo.cpp
+│   └── session.h
+├── exfiltration
+│   └── exfil.h
+├── main.cpp
+├── persistence
+│   ├── persist.cpp
+│   └── persist.h
+└── sharedInfo
+    ├── sharedStructs.cpp
+    └── sharedStructs.h
 ```
 
 #### Instalation & Compatability
@@ -42,7 +63,7 @@ ETW is also flickered to prevent other programs from logging certain HARMDS acti
 
 ***NOTE:*** *The <windows.h> header is needed to use WinAPIs.*
 
-Windows usermode applications cannot directly call systemcalls, instead WInAPIs are used to act as a messenger between the program and kernel. Because HARMDS operates in the usermode, WinAPIs provide the most straightforward and stable way to operate.
+Windows usermode applications cannot directly call systemcalls, instead WInAPIs are used to act as a messenger between the program and kernel.
 
 ![API flow](./img/apiFlow.png)
 
