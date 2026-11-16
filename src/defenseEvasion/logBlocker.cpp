@@ -1,7 +1,37 @@
 // Wipre Event Viewer Logs
 // want to use ClearEventLogA function from winbase.h
+// Clear a specific Windows event log, saving a backup first.
+// Use ClearEventLogA, declared in winbase.h through Windows.h.
+#include <Windows.h>
+#include <iostream>
+#include <string>
 
-/* BOOL ClearEventLogA(
+#pragma comment(lib, "Advapi32.lib")
+ int main(
+  const char* logName= "Application";
+  //backup file into a folder
+  const char* backupPath = "C:\\EventLogBackups\\Application-before-clear.evt"
+  
+
+  std::cout
+    << logName << "\n" << backupPath << "\n"
+    << "Removes the curr records from sleected log \n"
+    <<"Type 'CLEAR' to continue"
+
+
+  /*
+  Application
+  C:\EventLogBackups\Application-before-clear.evt
+  Removes the curr records from sleected log
+  Type CLEAR to continue
+  */
+
+  
+  
+)
+
+
+/* \\BOOL ClearEventLogA(
   [in] HANDLE hEventLog,
   [in] LPCSTR lpBackupFileName
 );
