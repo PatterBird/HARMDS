@@ -14,12 +14,11 @@ void StartEtwSession() {
 	provider<> windowsTraceProvider(L"Microsoft-Windows-WLAN-AutoConfig");
 
 	windowsTraceProvider.add_on_event_callback([](const EVENT_RECORD& record, const trace_context& trace_context) {
-		if (record.EventHeader.EventDescriptor.Id == 8001) {
-			formatResults(record, trace_context);
-		}
+		if (record.EventHeader.EventDescriptor.Id == 8001) {formatResults(record, trace_context);}
 		});
-	windowsTrace->enable(windowsTraceProvider);
-	windowsTrace->start();
+
+		windowsTrace->enable(windowsTraceProvider);
+		windowsTrace->start();
 }
 
 void formatResults(const EVENT_RECORD& record, const trace_context& trace_context) {
@@ -29,7 +28,7 @@ void formatResults(const EVENT_RECORD& record, const trace_context& trace_contex
 
     result.ssid = parser.parse<std::wstring>(L"SSID");
     result.profileName = parser.parse<std::wstring>(L"ProfileName");
-	// Do we also want a timestamp?
+	OutputDebugStringW((L"[KD - HARMDS -> SSID] SSID grabbed: " + result.ssid + L"\n").c_str());
 
 	saveWifi(result);
 }
