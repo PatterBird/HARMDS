@@ -10,7 +10,7 @@ HARMDS is a post exploitation keylogger designed to target x64 Windows systems. 
 
 ![Layout](./img/debugmsg.png)
 
-<sub><i>Figure 1. DebugView from Sysinternals showing the debug messages from HARMDS (PID: 11716) realtime.</i></sub>
+<sub><i>Figure 1. DebugView from Sysinternals showing the debug messages from HARMDS in real time.</i></sub>
 
 ### Project Code Layout
 
