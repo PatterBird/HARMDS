@@ -16,6 +16,10 @@ BOOL disclaimer() {
 }
 
 int main() {
+	////////////////////////////
+	// Setting up the program //
+	////////////////////////////
+
 	// Sets a mutex so only one instance of HARMDS can run on a system
 	HANDLE hMutex = CreateMutexW(NULL, FALSE, L"Global\\LANMAN_ETW_Tracer");
 	DWORD mutexError = GetLastError();
@@ -31,6 +35,10 @@ int main() {
 	FreeConsole(); 
 	OutputDebugStringW(L"[KD - HARMDS] Console is hidden from the user (T1564.003)\n");
 
+	////////////////////////
+	// Disclaimer message //
+	////////////////////////
+
 	// Shows disclaimer and user chooses to agree or not
 	BOOL result = 0;
 	std::thread disclaim([&result]{ result = disclaimer(); });
@@ -40,29 +48,36 @@ int main() {
 		OutputDebugStringW(L"[KD - HARMDS] User did not agree to run the program\n");
 		return 0;
 	}
-	OutputDebugStringW(L"[KD - HARMDS] User did agree to run the program... Begining the fun part of the program!\n");
+	OutputDebugStringW(L"[KD - HARMDS] User did agree to run the program... Begining the fun part!\n");
 
-	// Program startup sequence
+	//////////////////////////////
+	// Program startup sequence //
+	//////////////////////////////
 
-	// Sets EventViewer's config - Ch
-	OutputDebugStringW(
-		L"[HARMDS LAB] Event-Log configuration are disabled\n"
-	);
+	// Modifies EventViewer's config
+	OutputDebugStringW(L"[KD - HARMDS] Event Log configuration is modified (T1685.001)\n");
 
-	OutputDebugStringW(
-		L"[HARMDS LAB] Simulated event-Log readiness condition reached\n"
-	);
 	// Waits till event viewer is full
+	OutputDebugStringW(L"[KD - HARMDS] Event Log readiness condition reached\n");
 
 	// ETW time - grabs information about connected wireless networks
-	OutputDebugStringW(L"[KD - HARMDS] Begining the ETW session to grab network SSIDs");
+	OutputDebugStringW(L"[KD - HARMDS] Begining the ETW session to grab network SSIDs (T1218)");
 	std::thread etwThread;
 	etwThread = std::thread(StartEtwSession);
 
-	// text. ToDo: Figure out the order of events
+	// Keylog Time - grabs user's keyboard input
+	OutputDebugStringW(L"[KD - HARMDS] Now logging keyboard input (T?????)");
+
+	// Send information to ????
+	OutputDebugStringW(L"[KD - HARMDS] Sending information via ??? to ??? (T????)\n");
+
+	// text. 
 	OutputDebugStringW(L"[KD - HARMDS] XXX\n");
 
-	// Shutdown sequence
+	///////////////////////
+	// Shutdown sequence //
+	///////////////////////
+
 	if (etwThread.joinable()) { etwThread.join(); } // Add one of these for each thread you make if you do not call join before the shutdown sequence.
 	StopEtwSession();
 	CloseHandle(hMutex);
