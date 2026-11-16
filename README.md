@@ -1,6 +1,8 @@
-﻿# HARMDS
+﻿# HARMDS - Keylogger
 
-HARMDS is a post exploitation keylogger designed to target x64 Windows systems. It primarily utilizes WinAPIs and ETW to interact with the system in ways similar to less educationally inclined malware.
+HARMDS is a post exploitation keylogger designed to target x64 Windows systems. It primarily utilizes WinAPIs and ETW to interact with the system in ways similar to less educationally inclined malware. The goal of this project is twofold: 
+1. Learn to build custom Windows specific malware that interacts with various components of the OS.
+2. Map the actions and features the malware uses so others can use HARMDS to identify TTPs and possible IOCs left behind. *(i.e. it may be used as reverse engineering or threat detection practice in an isolated environment)*
 
 ***Note 1:*** *This project was developed for BYU's CYBER 344 course, and it is for educational use only. The developers assume no responsibility or liability for any and all damages resulting from, or in connection to, the information contained in this README or source code. Its use is strictly for educational purposes only.*
 
@@ -41,7 +43,8 @@ src/
 
 #### Instalation & Compatability
 
-This project was built using VS 2022 with the ISO C++20 Standard (/std:c++20).
+This project was built using VS 2022 with the ISO C++20 Standard (/std:c++20). The program can be compiled and run
+on modern x64 windows systems. Administrative privileges are required.
 
 ### Understanding ETW's Role
 
@@ -86,12 +89,6 @@ Practially everything that happens in a Windows environment uses these APIs. API
 ### Feature Breakdown
 
 Many of these features are mapped to the [MITRE ATT&CK framework](https://attack.mitre.org/) to help understand the actions HARMDS takes.
-
-
-| Name | Description | MITRE ATT&CK Technique  |
-|---|---|---|
-| Log Enumeration | Using ETW the program is able to log the SSIDs of wireless network connections made by the device | T1654 |
-||||
 
 #### Persistence
 
