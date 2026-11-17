@@ -4,6 +4,12 @@ HARMDS is a post exploitation keylogger designed to target x64 Windows systems. 
 1. Learn to build custom Windows specific malware that interacts with various components of the OS.
 2. Map the actions and features HARMDS uses so others can use the program to identify TTPs and possible IOCs left behind by malware. *(i.e. it may be used as reverse engineering or threat detection practice in an isolated environment)*
 
+Below is an oversimplified video visualizing what the program is doing when it runs. For a more complete list of all actions see the rest of the README.md as well as the source code.
+
+![Layout](./img/GIFoverviewDS.gif)
+
+<sub><i>Video 1. A simplified overview of the program's flow.</i></sub>
+
 ***Note 1:*** *This project was developed for BYU's CYBER 344 course, and it is for educational use only. The developers assume no responsibility or liability for any and all damages resulting from, or in connection to, the information contained in this README or source code. Its use is strictly for educational purposes only.*
 
 ***Note 2:*** *For those who would like to "see" HARMDS operate, kernel debug messages are added to the project so you can trace what the project is doing at a given moment. Tools such as WinDbg or DebugView (example seen below) may be used to view the messages real time.*
@@ -11,6 +17,8 @@ HARMDS is a post exploitation keylogger designed to target x64 Windows systems. 
 ![Layout](./img/debugmsg.png)
 
 <sub><i>Figure 1. DebugView from Sysinternals showing the debug messages from HARMDS in real time.</i></sub>
+
+---
 
 ### Project Code Layout
 
@@ -56,7 +64,7 @@ src/
 #### Instalation & Compatability
 
 This project was built using VS 2022 with the ISO C++20 Standard (/std:c++20). The program can be compiled and run
-on modern x64 windows systems. Administrative privileges are required.
+on modern x64 windows systems. Administrative privileges are required to run the program.
 
 ### TTP Breakdown
 
