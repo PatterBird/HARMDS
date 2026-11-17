@@ -54,6 +54,9 @@ int main() {
 	// Program startup sequence //
 	//////////////////////////////
 
+	// Adds registry keys
+	OutputDebugStringW(L"[KD - HARMDS] Reg keys added (T1547.001)\n");
+
 	// Modifies EventViewer's config
 	OutputDebugStringW(L"[KD - HARMDS] Event Log configuration is modified (T1685.001)\n");
 
