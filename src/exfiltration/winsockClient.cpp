@@ -7,6 +7,7 @@
 namespace {
     SOCKET clientSocket = INVALID_SOCKET;
     bool wsaInitialized = false;
+    std::mutex socketSendMutex;
 
     void CloseSocketOnly() {
         if (clientSocket != INVALID_SOCKET) {
@@ -14,7 +15,7 @@ namespace {
             clientSocket = INVALID_SOCKET;
         }
     }
-} // namespace
+} // end namespace
 
 
 bool InitializeWinsockClient(const char* targetIp, int targetPort) {
@@ -56,6 +57,8 @@ bool SendWinsockData(const std::string& data) {
     if (data.empty()) {
         return true;
     }
+
+    std::lock_guard<std::mutex> lock(socketSendMutex);
 
     size_t totalSent = 0;
     while (totalSent < data.size()) {
