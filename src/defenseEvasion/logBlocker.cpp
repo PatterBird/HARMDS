@@ -50,3 +50,5 @@ int main() {
     
     return 0;
 }
+
+// fyi this script will generate event IDs 104 and 1102. might want to turn off the windows event log
