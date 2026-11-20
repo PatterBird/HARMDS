@@ -31,6 +31,7 @@ int main() {
     std::cout << "Confirmation received. No log operation implemented yet.\n";
 
     // TODO: Open the selected log.
+    
     // TODO: Perform the operation with the backup path.
     // TODO: Report success or failure and release the handle.
 
@@ -39,7 +40,6 @@ int main() {
 
 
 
-//instructions from team lead
 /* \\BOOL ClearEventLogA(
   [in] HANDLE hEventLog,
   [in] LPCSTR lpBackupFileName
