@@ -6,11 +6,11 @@
 #include <iostream>
 #include <string>
 
-#pragma comment(lib, "Advapi32.lib") //for windows function
+#pragma comment(lib, "wevtapi.lib") //for windows function
 
 int main() {
-    const char* logName = "Application";
-    const char* backupPath =
+    LPCWSTR logName = "Application";
+    LPCWSTR backupPath =
         "C:\\EventLogBackups\\Application-before-clear.evt";
 
     std::cout
@@ -18,6 +18,7 @@ int main() {
         << "Backup: " << backupPath << "\n"
         << "This will remove the curr records from the selected log.\n"
         << "Type CLEAR to continue: ";
+    
 
     std::string confirmation; //stores response here
     std::getline(std::cin, confirmation);
@@ -27,14 +28,12 @@ int main() {
         std::cout << "Cancelled. No changes made.\n";
         return 0;
     }
-
-    std::cout << "Confirmation received. No log operation implemented yet.\n";
-
-    // TODO: Open the selected log.
     
-    // TODO: Perform the operation with the backup path.
-    // TODO: Report success or failure and release the handle.
-
+    if (EvtClearLog(NULL, logName, backupPath, 0)) {
+        std::wcout << L"Successfully cleared the " << logName << L"log."<< std::endl;
+    } else {
+        std::wcerr << L"Failed to clear log." << std::endl;
+    }
     return 0;
 }
 
