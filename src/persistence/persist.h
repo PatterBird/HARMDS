@@ -1,37 +1,45 @@
-#pragma once //prevents compiler frm using same head in a single file
-// windows 19 and on
+#pragma once
 #ifndef PERSIST_H
 #define PERSIST_H
 
-
 #include <windows.h>
 #include <string>
- //assuming we have admin privilges
 
-class Persistence { // class defifning differnt peristence funcsions within persistene class
+class persistence {
 private:
-    HKEY root_key; // the HIVE harmds is going to modify/ point to (put in constructor)
-    std::wstring subKey_path; // path of the actual key (//Software/App)
-    std::wstring secondary_path;  // path of the second place where we want the key/or application
-    HKEY activeHandle = nullptr; // holds open the handle after RegOpenKeyExW/RegCreateKeyExW succeeds
+    HKEY         root_key;
+    std::wstring subKey_path;
+    std::wstring secondary_path;
+    HKEY         activeHandle = nullptr;
 
 public:
-    // Constructor & Destructor 
-    Persistence(HKEY root, const std::wstring& path); //starts the constructor
-    ~Persistence(); //closes the actual function
+    // Constructor & Destructor
+    persistence(HKEY root, const std::wstring& path);
+    ~persistence();
 
-    
-    bool keyExists(); // checking if our key exists
-    bool createKeyIfMissing(); // creates key if missing
-    bool setStringValue(const std::wstring& valueName, const std::wstring& data); //makes the actual value string if kjey doesnt exist
-    bool ensurePersistence(const std::wstring& valueName, const std::wstring& expectedData); //ensues persistence with the 
-        // ensures persistence within the actual
-    
-        // these dont need active handling or a root key
-    static bool pathExists(const std::wstring& filePath); // checks if the path for the 
+    // Registry - needs an open handle, so instance methods
+    bool keyExists();
+    bool createKeyIfMissing();
+    bool setStringValue(const std::wstring& valueName, const std::wstring& data);
+    bool ensurePersistence(const std::wstring& valueName, const std::wstring& expectedData);
+
+    // File system - static because they dont need root_key or activeHandle
+    static bool pathExists(const std::wstring& filePath);
     static bool createDirectoryIfMissing(const std::wstring& dirPath);
-    static bool copyToBackup(const std::wstring& sourcePath, const std::wstring& backupDir);   // creates the path 
+    static bool copyToBackup(const std::wstring& sourcePath, const std::wstring& backupDir);
+
+    // Watchdog (this is like theeee schdudlued task)
+    static bool registerWatchdogTask(const std::wstring& primaryPath,
+        const std::wstring& backupPath);
+
+    // User management THAT DOESNT EVEN WORK. this was extra anwasy so maybe i'll do it over thnasggving breka or smth
+    static bool createUserAccount(const std::wstring& username,
+        const std::wstring& password);
+    static bool copyAppToUserHome(const std::wstring& username,
+        const std::wstring& appPath);
+    static bool grantRegistryAccess(HKEY root,
+        const std::wstring& subKeyPath,
+        const std::wstring& username);
 };
 
-
-#endif // PERSISTENCE_H
+#endif // PERSIST_H
