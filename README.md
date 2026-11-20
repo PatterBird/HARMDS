@@ -1,116 +1,118 @@
-﻿# HARMDS
+﻿# HARMDS - Keylogger
 
-***Note:*** *This project was developed for the CYBER 344 BYU course and it is for educational use only. The developers assume no responsibility or liability for any and all damages resulting from, or in connection to, the information contained in this README or source code.*
+HARMDS is a post exploitation keylogger designed to target x64 Windows systems. It primarily utilizes WinAPIs and ETW to interact with the system in ways similar to less educationally inclined malware. The goal of this project is twofold: 
+1. Learn to build custom Windows specific malware that interacts with various components of the OS.
+2. Map the actions and features HARMDS uses so others can use it to identify TTPs and possible IOCs left behind by malware. *(i.e. it may be used as reverse engineering or threat detection practice in an isolated environment)*
 
-HARMDS is a post exploitation proof of concept keylogger tool designed to target x64 Windows systems. It utilizes WinAPIS and ETW to interact with the system and siphon information "legitimently".
+Below is an oversimplified video visualizing what the program is doing when it runs. For a more complete list of all actions see the rest of the README.md as well as the source code.
 
-**-- Supported & Tested Windows Versions --**
+![Layout](./img/GIFoverviewDS.gif)
 
-| Windows OS | Supported | Known Issues |
-|---|---|---|
-| Windows Server 2016 | Y/N/? | ? |
-| Windows Server 2019 | Y/N/? | ? |
-| Windows Server 2022 | Y/N/? | ? |
-| Windows Server 2025 | Y/N/? | ? |
-| Windows 10 Pro | Y/N/? | ? |
-| Windows 11 Pro | Y/N/? | ? |
-| Windows 10 Home | Y/N/? | ? |
-| Windows 11 Home | Y/N/? | ? |
+<sub><i>Video 1. A simplified overview of the program's flow.</i></sub>
 
-<br style="clear: both;">
+***Note 1:*** *This project was developed for BYU's CYBER 344 course, and it is for educational use only. The developers assume no responsibility or liability for any and all damages resulting from, or in connection to, the information contained in this README or source code. Its use is strictly for educational purposes only.*
 
-## What this Project Does
+***Note 2:*** *For those who would like to "see" HARMDS operate, kernel debug messages are added to the project so you can trace what the project is doing at a given moment. Tools such as WinDbg or DebugView (example seen below) may be used to view the messages real time.*
 
-HARMDS uses built in Windows functions and APIs to ....
+![Layout](./img/debugmsg.png)
 
-![Layout](./img/Flowlayout.png)
+<sub><i>Figure 1. DebugView from Sysinternals showing the debug messages from HARMDS in real time.</i></sub>
 
-### Understanding the Project Layout
+## Instalation & Compatability
 
-The general program structure is as follows. 
+This project was built using VS 2022 with the ISO C++20 Standard (/std:c++20). The program can be compiled and run on modern x64 windows systems. Administrative privileges are required to run the program, and it should only be run in an isolated test environment.
 
-```
-tree of project structure
-```
+## TTP Breakdown
 
-### Understanding ETW
+Many of the actions in the program are mapped to the [MITRE ATT&CK framework](https://attack.mitre.org/) to help understand the actions HARMDS takes.
 
-***NOTE:*** *This project uses the KrabsETW wrapper developed by Microsoft.*
+### Persistence
 
-Event Tracing for Windows (ETW) is a built in robust event monitoring tool. Applications, such as Event Viewer and Resource monitor, use ETW to log information about the system for security and debugging purposes. ETW can grab almost all information about what is happening on the Windows system, and for HARMDS this is very useful as ETW provides a legitment & easy way to siphon this information for malicious purposes. 
-
-
-
-### Understanding WinAPIs
-
-***NOTE:*** *The <windows.h> header is needed to use WInAPIs.*
-
-Windows APIs. They are fun, super fast, and provide greater access to the OS as a programmer.
-
-Windows usermode applications cannot directly call systemcalls, instead WInAPIs are used to act as a messenger between the program and kernel.
-
-text...
-
-![API flow](./img/apiFlow.png)
-
-### Feature Breakdown
-
-Many of these features are mapped to the [MITRE ATT&CK framework](https://attack.mitre.org/) to help understand the actions HARMDS takes.
-
-#### Instalation & Compatability
-
-This project was built using VS 2022 with the ISO C++20 Standard (/std:c++20).
-
-#### Living off the Land
-
-text...
+Persistence is used so that the program can continue to run even if it is stopped by a user or program. This makes cleanup harder for defenders as it requires them to quickly remove all traces of the program before HARMDS restablishes itself when it detects tampering.
 
 | Name | Description | MITRE ATT&CK Technique  |
 |---|---|---|
-| Log Enumeration | Using ETW the program is able to log the SSIDs of wireless network connections made by the device | T1654 |
-||||
+|Boot or Logon Autostart Execution: Registry Run Keys / Startup Folder| The program will add a Registry run key under multiple hives.| T1547.001 |
+|Scheduled Task/Job: Scheduled Task|A scheduled task is created that runs on user logon and periodically checks the primary and backup persistence paths added. |T1053.005|
+|TODO: Create Account: Local Account| Adding a second account that will continue the program or have acess to start or restart a persistence mechanism. | T1136.001 |
 
-#### Persistence
+![TaskSch Example](./img/taskSch.png)
 
-| Name | Description | MITRE ATT&CK Technique  |
-|---|---|---|
-||||
-||||
+<sub><i>Figure 2. Screenshot of the scheduled task created by HARMDS</i></sub>
 
+### Defense Evasion & Stealth
 
-#### Defense Evasion & Stealth
-
-Defense evasion and steath is critical in keeping users or defensive controls from finding HARMDS and terminating it. By hiding the program and spoofing its metadata HARMDS is more likely to maintain persistence.
-
-**Basic evasion**
+Defense evasion and steath is critical in keeping users or defensive controls from finding HARMDS and terminating it. By hiding the program and spoofing its metadata HARMDS is more likely to maintain persistence and anoy defenders.
 
 | Name | Description | MITRE ATT&CK Technique  |
 |---|---|---|
-|Hide Artifacts|  The malware is hidden from user view by concealing the window generated by the program with FreeConsole()| T1564.003 |
-|Masquerading| Part of the program's metadata is spoofed to make it appear legitement if a user were to look at the program's properties| T1036.005 |
-|TODO: Block EventViewer Logs|| T1685.001? |
-||||
+|Hide Artifacts|  The malware is hidden from user view by concealing the window generated by the program with FreeConsole().| T1564.003 |
+|Masquerading| Part of the program's metadata is spoofed to make it appear legitement if a user were to look at the program's properties.| T1036.005 |
+|TODO: Block EventViewer Logs|| T1685.001 |
+|Living off the Land| ETW is used to grab information regarding connected network SSIDs. ETW is a legitement Microsoft tool that is commonly utilized in Windows environments, so using ETW provides a layer of legitemency as opposed to creating a provider from scratch to query this information.|T1218|
 ||||
 
 ![Spoofed program metadata](./img/metadataPage.png)
 
-*Screenshot of partially spoofed metadata.*
+<sub><i>Figure 3. Screenshot of partially spoofed metadata shown in the "Properties" tab of the executable.</i></sub>
 
-**Advanced evasion**
-
-| Name | Description | MITRE ATT&CK Technique  |
-|---|---|---|
-||||
-||||
-
-// spoof metadata info??
-
-#### Exfiltration
+### Exfiltration
 
 | Name | Description | MITRE ATT&CK Technique  |
 |---|---|---|
 ||||
 ||||
+
+## Understanding ETW's Role
+
+***NOTE:*** *This project uses the KrabsETW wrapper developed by Microsoft.*
+
+Event Tracing for Windows (ETW) is a built in robust event monitoring tool. Applications, such as Event Viewer and Resource monitor, use ETW to log information about the system for security and debugging purposes. ETW can grab almost all information about what is happening on the Windows system, and for HARMDS this is very useful as ETW provides a legitment & easy way to siphon this information for malicious purposes. Below is a simple diagram describing the ETW section of the program.
+
+![SSID Layout](./img/Flowlayout.png)
+
+<sub><i>Figure 4. High level overview of how HARMDS gets information from ETW.</i></sub>
+
+This program specifically uses the Microsoft-Windows-WLAN-AutoConfig provider to target connected network SSIDs. This is simply to demonstrate how an attacker could grab information using ETW, and there are dozens more providers that could be used to grab other information.
+
+![Dbg SSID Grab](./img/SSIDexample.png)
+
+<sub><i>Figure 5. DebugView from Sysinternals showing that HARMDS detected two SSIDs the computer connected to.</i></sub>
+
+ETW is also flickered to prevent other programs from logging certain HARMDS actions by modifying the ntdll.dll!EtwEventWrite function, which is used by the OS to write out ETW telemetry. This is a part of the program's defense evasion techniques.
+
+![Silenced ETW](./img/etwSilenced.png)
+
+<sub><i>Figure 6. High level overview of how HARMDS tampers ETW logging.</i></sub>
+
+## Understanding WinAPI's Role
+
+***NOTE:*** *The <windows.h> header is needed to use WinAPIs.*
+
+Windows usermode applications cannot directly call systemcalls, instead WInAPIs are used to act as a messenger between the program and kernel.
+
+![API flow](./img/apiFlow.png)
+
+<sub><i>Figure 7. Diagram Showing how APIs operate from usermode to kernel mode.</i></sub>
+
+Windows APIs provide greater access to the OS as a programmer. For this project's purposes this means that HARMDS can access specific Windows functions with an API call, such as generating the disclaimer message box as shown below.
+
+![WinBox API in use](./img/disclaimer.png)
+
+<sub><i>Figure 8. Winbox API used to show the introductory disclaimer message.</i></sub>
+
+Of course, APIs are not limited to creating message boxes. Taking a peek at the compiled executable, it is easy to see that these APIs can be used to carry out more nefarious actions such as hiding the application from the user's screen.
+
+![FreeConsole in WinDbg](./img/kernelFreeConsole.png)
+
+<sub><i>Figure 9. WinDbg being used to see the FreeConsole() call.</i></sub>
+
+Practially everything that happens in a Windows environment uses these APIs.
 
 ## Final Notes
+
+**Tools Shown in the Readme:** DebugView from Sysinternals, WinDbg from Microsoft.
+
+**Resources Used to Build the Program:** Visual Studio, Microsoft's Krabs ETW wrapper, OTHER CREDIT HERE
+
 ![HARMDS logo](./img/HARMDSlogo.png)
