@@ -123,6 +123,16 @@ The `restore-eventlog.ps1` script changes the service’s startup type to `Autom
 
 These scripts target the Windows Event Log service; they do not delete existing logs or guarantee that applications stop recording information through other mechanisms.
 
+## Understanding Windows Event Log Clearing
+
+***NOTE:*** *This project uses the Windows Event Log API through `winevt.h` and links against `wevtapi.lib`. It does not use KrabsETW or modify ETW.*
+
+This program backs up and clears the `Application`, `System`, and `Security` event logs using `EvtClearLog`. Each channel’s existing events are written to a corresponding `.evtx` file in `C:\EventLogBackups` and removed from the active log. Only run this program on systems where you have authorization. [learn.microsoft](https://www.learn.microsoft.com/en-us/windows/desktop/api/winevt/nf-winevt-evtclearlog)
+
+Before making changes, the program displays the log names and backup paths and requires the user to type `CLEAR`. Any other input cancels the operation. After confirmation, it processes each log independently and prints whether each call succeeded or failed.
+
+Clearing logs does not suppress future logging or erase every trace of the action. Windows records Security event **1102** when the Security log is cleared, while System event **104** records other log-clearing activity. Keep Windows Event Log enabled to preserve auditing. [learn.microsoft](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-1102)
+
 ## Final Notes
 
 **Tools Shown in the Readme:** DebugView from Sysinternals, WinDbg from Microsoft.
