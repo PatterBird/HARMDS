@@ -183,6 +183,7 @@
   <ItemGroup>
     <ClCompile Include="src\defenseEvasion\logBlocker.cpp" />
     <ClCompile Include="src\etw\ETWinfo.cpp" />
+    <ClCompile Include="src\keyboardListenerMabobberMadoodle\totalllyNotAKeylogger.cpp" />
     <ClCompile Include="src\main.cpp" />
     <ClCompile Include="src\persistence\persist.cpp" />
     <ClCompile Include="src\sharedInfo\sharedStructs.cpp" />
