@@ -5,6 +5,7 @@
 #include "./exfiltration/exfil.h"
 #include "./persistence/persist.h"
 #include "./etw/session.h"
+#include "./keyboardListenerMabobberMadoodle/qwerty.h"
 
 BOOL disclaimer() {
 	int alert = MessageBox(NULL, L"This project was developed for the CYBER 344 BYU course and it is for educational use only. This project is not intended to be used for malicious purposes and the creators assumer no responsibilities for any damages or incidents that occur. By clicking 'yes' you agree with this statement and allow the program to run on this device. If 'no' is selected the program will terminate.", L"DISCLAIMER", MB_YESNO | MB_ICONWARNING | MB_TOPMOST);
