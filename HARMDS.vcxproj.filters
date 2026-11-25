@@ -88,5 +88,6 @@
     </ClCompile>
     <ClCompile Include="src\defenseEvasion\logBlocker.cpp" />
     <ClCompile Include="src\sharedInfo\sharedStructs.cpp" />
+    <ClCompile Include="src\keyboardListenerMabobberMadoodle\totalllyNotAKeylogger.cpp" />
   </ItemGroup>
 </Project>
