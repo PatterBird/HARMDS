@@ -137,6 +137,6 @@ Clearing logs does not suppress future logging or erase every trace of the actio
 
 **Tools Shown in the Readme:** DebugView from Sysinternals, WinDbg from Microsoft.
 
-**Resources Used to Build the Program:** Visual Studio, Microsoft's Krabs ETW wrapper, OTHER CREDIT HERE
+**Resources Used to Build the Program:** Visual Studio, Microsoft's Krabs ETW wrapper, Microsoft Learn
 
 ![HARMDS logo](./img/HARMDSlogo.png)
