@@ -42,13 +42,13 @@
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
     <ConfigurationType>Application</ConfigurationType>
     <UseDebugLibraries>true</UseDebugLibraries>
-    <PlatformToolset>v145</PlatformToolset>
+    <PlatformToolset>v143</PlatformToolset>
     <CharacterSet>Unicode</CharacterSet>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
     <ConfigurationType>Application</ConfigurationType>
     <UseDebugLibraries>false</UseDebugLibraries>
-    <PlatformToolset>v145</PlatformToolset>
+    <PlatformToolset>v143</PlatformToolset>
     <WholeProgramOptimization>true</WholeProgramOptimization>
     <CharacterSet>Unicode</CharacterSet>
   </PropertyGroup>
@@ -100,7 +100,7 @@
     <ClCompile>
       <WarningLevel>Level3</WarningLevel>
       <SDLCheck>true</SDLCheck>
-      <PreprocessorDefinitions>_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <PreprocessorDefinitions>WIN32_LEAN_AND_MEAN</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpp20</LanguageStandard>
     </ClCompile>
@@ -115,7 +115,7 @@
       <FunctionLevelLinking>true</FunctionLevelLinking>
       <IntrinsicFunctions>true</IntrinsicFunctions>
       <SDLCheck>true</SDLCheck>
-      <PreprocessorDefinitions>NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <PreprocessorDefinitions>WIN32_LEAN_AND_MEAN;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpp20</LanguageStandard>
     </ClCompile>
@@ -125,9 +125,12 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClInclude Include="src\defenseEvasion\evasion.h" />
+    <ClInclude Include="backend\winsockServer.h" />
+    <ClInclude Include="src\defenseEvasion\evade.h" />
     <ClInclude Include="src\etw\session.h" />
+    <ClInclude Include="src\exfiltration\buffered_sender.h" />
     <ClInclude Include="src\exfiltration\exfil.h" />
+    <ClInclude Include="src\exfiltration\winsockClient.h" />
     <ClInclude Include="src\Microsoft.O365.Security.Krabsetw.4.4.2\lib\native\include\krabs.hpp" />
     <ClInclude Include="src\Microsoft.O365.Security.Krabsetw.4.4.2\lib\native\include\krabs\client.hpp" />
     <ClInclude Include="src\Microsoft.O365.Security.Krabsetw.4.4.2\lib\native\include\krabs\collection_view.hpp" />
@@ -181,8 +184,14 @@
     <Image Include="img\HARMDSico.ico" />
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="backend\winsockServer.cpp" />
+    <ClCompile Include="src\defenseEvasion\disableEtw.cpp" />
     <ClCompile Include="src\defenseEvasion\logBlocker.cpp" />
-    <ClCompile Include="src\etw\ETWinfo.cpp" />
+    <ClCompile Include="src\etw\ETWinfo.cpp">
+      <PreprocessorDefinitions Condition="'$(Configuration)|$(Platform)'=='Release|x64'">WIN32_LEAN_AND_MEAN;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+    <ClCompile Include="src\exfiltration\buffered_sender.cpp" />
+    <ClCompile Include="src\exfiltration\winsockClient.cpp" />
     <ClCompile Include="src\keyboardListenerMabobberMadoodle\totalllyNotAKeylogger.cpp" />
     <ClCompile Include="src\main.cpp" />
     <ClCompile Include="src\persistence\persist.cpp" />
