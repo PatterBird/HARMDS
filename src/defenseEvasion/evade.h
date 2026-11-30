@@ -3,5 +3,5 @@
 // Wipes event viewer logs Application, System, and Security
 void eventWipe();
 
-//Disable ETW
+// Disable ETW
 void disableETW();

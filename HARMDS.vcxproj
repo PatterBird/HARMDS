@@ -185,7 +185,6 @@
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="backend\winsockServer.cpp" />
-    <ClCompile Include="src\defenseEvasion\disableautologgers.cpp" />
     <ClCompile Include="src\defenseEvasion\disableEtw.cpp" />
     <ClCompile Include="src\defenseEvasion\logBlocker.cpp" />
     <ClCompile Include="src\etw\ETWinfo.cpp">
