@@ -88,7 +88,7 @@ void cleanupWinsock(SOCKET listenSocket) {
     WSACleanup();
 }
 
-int main() {
+int go() {
     if (!initWinsock()) {
         return 1;
     }
