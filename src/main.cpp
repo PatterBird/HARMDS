@@ -95,7 +95,7 @@ int main() {
 	OutputDebugStringW(L"[KD - HARMDS] ETW has been tampered with (T1055.001, T1685)");
 
 	// Exfil with Winsock
-	OutputDebugStringW(L"[KD - HARMDS] Attempting to exfil information via WinSock to an IP (T????)\n");
+	OutputDebugStringW(L"[KD - HARMDS] Attempting to exfil information via WinSock to an IP (T1048.003)\n");
 
 	if (!InitializeWinsockClient("127.0.0.1", 9000)) {
 		return 1;
