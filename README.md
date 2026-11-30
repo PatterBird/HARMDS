@@ -60,8 +60,7 @@ Defense evasion and steath is critical in keeping users or defensive controls fr
 
 | Name | Description | MITRE ATT&CK Technique  |
 |---|---|---|
-||||
-||||
+|Exfiltration Over Alternative Protocol: Exfiltration Over Unencrypted Non-C2 Protocol |The data is exfiled to a remote device. No remote commands are being received, only data is sent out. |T1048.003|
 
 ## Understanding ETW's Role
 
