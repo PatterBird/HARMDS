@@ -34,7 +34,6 @@ Persistence is used so that the program can continue to run even if it is stoppe
 |---|---|---|
 |Boot or Logon Autostart Execution: Registry Run Keys / Startup Folder| The program will add a Registry run key under multiple hives.| T1547.001 |
 |Scheduled Task/Job: Scheduled Task|A scheduled task is created that runs on user logon and periodically checks the primary and backup persistence paths added. |T1053.005|
-|TODO: Create Account: Local Account| Adding a second account that will continue the program or have acess to start or restart a persistence mechanism. | T1136.001 |
 
 ![TaskSch Example](./img/taskSch.png)
 
@@ -116,10 +115,40 @@ This program backs up and clears the `Application`, `System`, and `Security` eve
 
 Clearing logs does not suppress future logging or erase every trace of the action. Windows records Security event **1102** when the Security log is cleared, while System event **104** records other log-clearing activity. Keep Windows Event Log enabled to preserve auditing. [learn.microsoft](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-1102)
 
+![FreeConsole in WinDbg](./img/evtClear.png)
+
+<sub><i>Figure 10. Event Viewer noting a cleared log.</i></sub>
+
 ## Final Notes
 
 **Tools Shown in the Readme:** DebugView from Sysinternals, WinDbg from Microsoft.
 
 **Resources Used to Build the Program:** Visual Studio, Microsoft's Krabs ETW wrapper, Microsoft Learn
+
+### Setting up a listener
+Powershell can be used to quickly set up a listener to test the program.
+
+```
+$listener = [System.Net.Sockets.TcpListener]::new([System.Net.IPAddress]::Loopback, 4444)
+$listener.Start()
+Write-Host "Listening on 127.0.0.1:4444... (Press Ctrl+C to stop)"
+try {
+>>     $client = $listener.AcceptTcpClient()
+>>     Write-Host "Client connected."
+>>
+>>     $reader = [System.IO.StreamReader]::new($client.GetStream())
+>>
+>>     while (($line = $reader.ReadLine()) -ne $null) {
+>>         Write-Host "Received: $line"
+>>     }
+>>
+>>     Write-Host "Client disconnected."
+>> }
+>> finally {
+>>     if ($reader) { $reader.Dispose() }
+>>     if ($client) { $client.Dispose() }
+>>     $listener.Stop()
+>> }
+```
 
 ![HARMDS logo](./img/HARMDSlogo.png)
