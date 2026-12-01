@@ -2,11 +2,11 @@
 #include <thread>
 #include <iostream>
 #include "./defenseEvasion/evade.h"
-#include "./exfiltration/exfil.h"
-#include "./exfiltration/buffered_sender.h"
-#include "./exfiltration/winsockClient.h"
+#include "./network/buffered_sender.h"
+#include "./network/winsockClient.h"
 #include "./persistence/persist.h"
 #include "./etw/session.h"
+#include "./network/tcp.h"
 #include "./keyboardListenerMabobberMadoodle/qwerty.h"
 
 BOOL disclaimer() {

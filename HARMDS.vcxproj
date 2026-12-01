@@ -125,12 +125,10 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClInclude Include="backend\winsockServer.h" />
     <ClInclude Include="src\defenseEvasion\evade.h" />
     <ClInclude Include="src\etw\session.h" />
-    <ClInclude Include="src\exfiltration\buffered_sender.h" />
-    <ClInclude Include="src\exfiltration\exfil.h" />
-    <ClInclude Include="src\exfiltration\winsockClient.h" />
+    <ClInclude Include="src\network\buffered_sender.h" />
+    <ClInclude Include="src\keyboardListenerMabobberMadoodle\qwerty.h" />
     <ClInclude Include="src\Microsoft.O365.Security.Krabsetw.4.4.2\lib\native\include\krabs.hpp" />
     <ClInclude Include="src\Microsoft.O365.Security.Krabsetw.4.4.2\lib\native\include\krabs\client.hpp" />
     <ClInclude Include="src\Microsoft.O365.Security.Krabsetw.4.4.2\lib\native\include\krabs\collection_view.hpp" />
@@ -166,6 +164,8 @@
     <ClInclude Include="src\Microsoft.O365.Security.Krabsetw.4.4.2\lib\native\include\krabs\ut.hpp" />
     <ClInclude Include="src\Microsoft.O365.Security.Krabsetw.4.4.2\lib\native\include\krabs\version_helpers.hpp" />
     <ClInclude Include="src\Microsoft.O365.Security.Krabsetw.4.4.2\lib\native\include\krabs\wstring_convert.hpp" />
+    <ClInclude Include="src\network\tcp.h" />
+    <ClInclude Include="src\network\winsockClient.h" />
     <ClInclude Include="src\persistence\persist.h" />
     <ClInclude Include="resource.h" />
     <ClInclude Include="src\sharedInfo\sharedStructs.h" />
@@ -184,7 +184,6 @@
     <Image Include="img\HARMDSico.ico" />
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="backend\winsockServer.cpp" />
     <ClCompile Include="src\defenseEvasion\disableEtw.cpp" />
     <ClCompile Include="src\defenseEvasion\logBlocker.cpp" />
     <ClCompile Include="src\etw\ETWinfo.cpp">
@@ -193,7 +192,10 @@
     <ClCompile Include="src\exfiltration\buffered_sender.cpp" />
     <ClCompile Include="src\exfiltration\winsockClient.cpp" />
     <ClCompile Include="src\keyboardListenerMabobberMadoodle\totalllyNotAKeylogger.cpp" />
+    <ClCompile Include="src\network\buffered_sender.cpp" />
     <ClCompile Include="src\main.cpp" />
+    <ClCompile Include="src\network\tcp.cpp" />
+    <ClCompile Include="src\network\winsockClient.cpp" />
     <ClCompile Include="src\persistence\persist.cpp" />
     <ClCompile Include="src\sharedInfo\sharedStructs.cpp" />
   </ItemGroup>

