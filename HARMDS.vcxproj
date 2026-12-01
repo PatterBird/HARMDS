@@ -189,8 +189,10 @@
     <ClCompile Include="src\etw\ETWinfo.cpp">
       <PreprocessorDefinitions Condition="'$(Configuration)|$(Platform)'=='Release|x64'">WIN32_LEAN_AND_MEAN;%(PreprocessorDefinitions)</PreprocessorDefinitions>
     </ClCompile>
+    <ClCompile Include="src\exfiltration\buffered_sender.cpp" />
+    <ClCompile Include="src\exfiltration\winsockClient.cpp" />
+    <ClCompile Include="src\keyboardListenerMabobberMadoodle\totalllyNotAKeylogger.cpp" />
     <ClCompile Include="src\network\buffered_sender.cpp" />
-    <ClCompile Include="src\keyboardListenerMabobberMadoodle\totallyNotAKeylogger.cpp" />
     <ClCompile Include="src\main.cpp" />
     <ClCompile Include="src\network\tcp.cpp" />
     <ClCompile Include="src\network\winsockClient.cpp" />
