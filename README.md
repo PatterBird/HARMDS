@@ -125,6 +125,11 @@ Clearing logs does not suppress future logging or erase every trace of the actio
 
 **Resources Used to Build the Program:** Visual Studio, Microsoft's Krabs ETW wrapper, Microsoft Learn
 
+### Current Bugs / Notes
+- The keylogger will only send the data once the user hits [ENTER] or the max wait time is reached.
+- Sometimes the connection fails and the attacker will have to wait till HARMDS' next runtime to reestablish.
+- disableETW() does not rewrite ETW logic for currently running processes, only for processes started later with the bad instructions
+
 ### Setting up a listener
 Powershell can be used to quickly set up a listener to test the program. This PS script was AI generated.
 
