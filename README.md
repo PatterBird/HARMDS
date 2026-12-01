@@ -126,29 +126,75 @@ Clearing logs does not suppress future logging or erase every trace of the actio
 **Resources Used to Build the Program:** Visual Studio, Microsoft's Krabs ETW wrapper, Microsoft Learn
 
 ### Setting up a listener
-Powershell can be used to quickly set up a listener to test the program.
+Powershell can be used to quickly set up a listener to test the program. This PS script was AI generated.
 
 ```
-$listener = [System.Net.Sockets.TcpListener]::new([System.Net.IPAddress]::Loopback, 4444)
-$listener.Start()
-Write-Host "Listening on 127.0.0.1:4444... (Press Ctrl+C to stop)"
+# Uses localhost and port 4444
+$ip = [System.Net.IPAddress]::Loopback
+$port = 4444
+$listener = [System.Net.Sockets.TcpListener]::new($ip, $port)
+
+function Decode-CPlusPlusStream {
+    param ([string]$RawLine)
+    
+    $sb = [System.Text.StringBuilder]::new()
+    $i = 0
+
+    while ($i -lt $RawLine.Length) {
+        # Match the leading decimal code
+        if ($RawLine.Substring($i) -match '^(\d+)') {
+            $numStr = $matches[1]
+            $code = [int]$numStr
+            $i += $numStr.Length
+
+            # Handle special non-printable/whitespace codes that don't have a trailing char
+            if ($code -eq 160) {
+                [void]$sb.Append(' ') # Convert NBSP (160) to normal space
+                continue
+            }
+            elseif ($code -eq 13) {
+                continue # Ignore trailing Carriage Return (\r)
+            }
+
+            # For printable ASCII (32-126), the C++ program appends the actual char right after the digits
+            if ($i -lt $RawLine.Length) {
+                [void]$sb.Append($RawLine[$i])
+                $i++
+            }
+        }
+        else {
+            # Fallback for any unexpected standalone character
+            [void]$sb.Append($RawLine[$i])
+            $i++
+        }
+    }
+
+    return $sb.ToString()
+}
+
 try {
->>     $client = $listener.AcceptTcpClient()
->>     Write-Host "Client connected."
->>
->>     $reader = [System.IO.StreamReader]::new($client.GetStream())
->>
->>     while (($line = $reader.ReadLine()) -ne $null) {
->>         Write-Host "Received: $line"
->>     }
->>
->>     Write-Host "Client disconnected."
->> }
->> finally {
->>     if ($reader) { $reader.Dispose() }
->>     if ($client) { $client.Dispose() }
->>     $listener.Stop()
->> }
+    $listener.Start()
+    Write-Host "Listening on localhost ($ip):$port..."
+
+    $client = $listener.AcceptTcpClient()
+    Write-Host "Client connected."
+
+    # Keep default UTF-8/ASCII StreamReader (single-byte)
+    $reader = [System.IO.StreamReader]::new($client.GetStream())
+
+    while (($line = $reader.ReadLine()) -ne $null) {
+        $cleanMessage = Decode-CPlusPlusStream -RawLine $line
+        Write-Host "Received: $cleanMessage"
+    }
+
+    Write-Host "Client disconnected."
+}
+finally {
+    if ($reader) { $reader.Dispose() }
+    if ($client) { $client.Dispose() }
+    $listener.Stop()
+}
+
 ```
 
 ![HARMDS logo](./img/HARMDSlogo.png)
