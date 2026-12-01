@@ -1,5 +1,3 @@
-// 
-
 #include "winsockClient.h"
 
 
@@ -18,7 +16,7 @@ namespace {
 } // end namespace
 
 
-bool InitializeWinsockClient(const char* targetIp, int targetPort) {
+bool InitializeWinsockClient(std::wstring targetIp, int targetPort) {
     CloseSocketOnly();
 
     WSADATA wsaData;
@@ -37,7 +35,7 @@ bool InitializeWinsockClient(const char* targetIp, int targetPort) {
     sockaddr_in serverAddr{};
     serverAddr.sin_family = AF_INET;
     serverAddr.sin_port = htons(static_cast<u_short>(targetPort));
-    if (inet_pton(AF_INET, targetIp, &serverAddr.sin_addr) != 1) {
+    if (InetPtonW(AF_INET, targetIp.c_str(), &serverAddr.sin_addr) != 1) {
         CloseSocketOnly();
         return false;
     }
