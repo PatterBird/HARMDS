@@ -103,7 +103,7 @@ LRESULT CALLBACK LowLevelKeyboardProc(int nCode, WPARAM wParam, LPARAM lParam)
 
 void InstallHook() {
 
-	if (!InitializeWinsockClient("127.0.0.1", 54000)) {
+	if (!InitializeWinsockClient("127.0.0.1", 9000)) {
 		return;
 	}
 

