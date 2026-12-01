@@ -7,6 +7,6 @@
 
 #pragma comment(lib, "Ws2_32.lib")
 
-bool InitializeWinsockClient(const char* ip, int port);
+bool InitializeWinsockClient(std::wstring ip, int port);
 bool SendWinsockData(const std::string& data);
 void CloseWinsockClient();
