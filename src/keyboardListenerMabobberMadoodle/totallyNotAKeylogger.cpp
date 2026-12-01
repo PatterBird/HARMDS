@@ -98,7 +98,6 @@ LRESULT CALLBACK LowLevelKeyboardProc(int nCode, WPARAM wParam, LPARAM lParam)
 			g_ShiftPressed = false;
 		}
 	}
-
 	return CallNextHookEx(nullptr, nCode, wParam, lParam);
 }
 
