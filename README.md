@@ -128,10 +128,10 @@ Clearing logs does not suppress future logging or erase every trace of the actio
 ### Current Bugs / Notes
 - The keylogger will only send the data once the user hits [ENTER] or the max wait time is reached.
 - Sometimes the connection fails and the attacker will have to wait till HARMDS' next runtime to reestablish.
-- disableETW() does not rewrite ETW logic for currently running processes, only for processes started later with the bad instructions
+- disableETW() ambiguously works
 
 ### Setting up a listener
-Powershell can be used to quickly set up a listener to test the program. This PS script was AI generated.
+Powershell can be used to quickly set up a listener to test the program. This PS script was AI generated with Gemmini.
 
 ```
 # Uses localhost and port 4444
